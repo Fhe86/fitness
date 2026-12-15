@@ -154,7 +154,25 @@ table.fb td.note{font-weight:800;font-size:22px;width:60px;color:var(--accent)}
     try { localStorage.removeItem(KEY); } catch (e) {}
     laden();
   });
+  /* Namen per Link: bewertung.html#namen=Name1;Name2 ... Der Teil nach # geht nie an den Server.
+     Eingetragen wird nur in leere Namensfelder, danach verschwindet die Liste aus der Adresszeile. */
+  function namenAusLink() {
+    var m = location.hash.match(/^#namen=(.*)$/);
+    if (!m) return;
+    var liste;
+    try { liste = decodeURIComponent(m[1]).split(";"); } catch (e) { liste = []; }
+    liste = liste.map(function (n) { return n.trim(); }).filter(Boolean).slice(0, MAX);
+    while (tbody.children.length < liste.length) rechne(zeile(tbody.children.length));
+    liste.forEach(function (n, i) {
+      var inp = tbody.children[i].querySelector('[data-k="name"]');
+      if (inp.value.trim() === "") inp.value = n;
+    });
+    document.getElementById("mehr").disabled = tbody.children.length >= MAX;
+    speichern();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
   laden();
+  namenAusLink();
 })();
 </script>
 </div></main>
