@@ -157,7 +157,7 @@ def bilder(nr):
 # richtung "hoch": mehr ist besser. "tief": weniger ist besser (Zeit).
 # Eigene Richtwerte fuer 12-jaehrige Jungen, keine amtliche Tabelle. Nach dem Einsatz anpassen.
 STATIONEN = [
-    dict(nr=1, titel="Liegestütz", kurz="Liegestütz", faehigkeit="Kraft Arme", farbe="#e0453a", tint="#fdecea",
+    dict(nr=1, bild="liegestuetz", titel="Liegestütz", kurz="Liegestütz", faehigkeit="Kraft Arme", farbe="#e0453a", tint="#fdecea",
          material="1 Matte", einheit="Wdh.", richtung="hoch", grenzen=(14, 10, 6),
          messung="Anzahl in 30 Sekunden",
          schritte=["Hände schulterbreit, Körper gerade wie ein Brett.",
@@ -165,7 +165,7 @@ STATIONEN = [
                    "Arme wieder ganz durchstrecken. Das ist eine Wiederholung."],
          zaehlen="Der Partner kniet daneben und legt eine Faust unter deine Brust. Es zählen nur Wiederholungen mit Brust an der Faust und gestreckten Armen.",
          achtung="Der Po hängt nicht durch und zeigt nicht nach oben."),
-    dict(nr=2, titel="Sit-ups", kurz="Sit-ups", faehigkeit="Kraft Bauch", farbe="#d9822b", tint="#fcf0e3",
+    dict(nr=2, bild="situps", titel="Sit-ups", kurz="Sit-ups", faehigkeit="Kraft Bauch", farbe="#d9822b", tint="#fcf0e3",
          material="1 Matte", einheit="Wdh.", richtung="hoch", grenzen=(24, 19, 14),
          messung="Anzahl in 30 Sekunden",
          schritte=["Auf den Rücken legen, Knie anwinkeln.",
@@ -173,7 +173,7 @@ STATIONEN = [
                    "Hoch, bis die Ellbogen die Knie berühren, dann wieder ganz ablegen."],
          zaehlen="Der Partner hält deine Füße am Boden fest und zählt laut. Es zählt nur, wenn die Ellbogen die Knie berühren und die Schultern wieder die Matte.",
          achtung="Nicht mit den Händen am Kopf ziehen."),
-    dict(nr=3, titel="Seitsprung über die Linie", kurz="Seitsprung", faehigkeit="Koordination, Tempo",
+    dict(nr=3, bild="seitsprung", titel="Seitsprung über die Linie", kurz="Seitsprung", faehigkeit="Koordination, Tempo",
          farbe="#c43d74", tint="#fbe9f1",
          material="eine Hallenlinie", einheit="Sprünge", richtung="hoch", grenzen=(64, 52, 40),
          messung="Anzahl in 30 Sekunden",
@@ -182,7 +182,7 @@ STATIONEN = [
                    "So schnell wie möglich, die Füße bleiben zusammen."],
          zaehlen="Jede Landung auf der anderen Seite zählt 1. Berührst du die Linie, zählt der Sprung nicht.",
          achtung="Klein und flach springen, nicht hoch. Das spart Kraft."),
-    dict(nr=4, titel="Hampelmann", kurz="Hampelmann", faehigkeit="Ausdauer", farbe="#2f8f6b", tint="#e5f4ee",
+    dict(nr=4, bild="hampelmann", fotos=["hampelmann-zu", "hampelmann-auf"], cap=("Start", "Auf"), foto_format=[0.83, 0.83], titel="Hampelmann", kurz="Hampelmann", faehigkeit="Ausdauer", farbe="#2f8f6b", tint="#e5f4ee",
          material="kein Material", einheit="Wdh.", richtung="hoch", grenzen=(38, 32, 25),
          messung="Anzahl in 30 Sekunden",
          schritte=["Gerade hinstellen, Arme unten, Füße zusammen.",
@@ -190,7 +190,7 @@ STATIONEN = [
                    "Zurückspringen in die Grundstellung. Das ist eine Wiederholung."],
          zaehlen="Nur zählen, wenn sich die Hände über dem Kopf berühren und die Füße wieder ganz zusammenkommen.",
          achtung="Im gleichen Takt bleiben, nicht hetzen und dann stehen bleiben."),
-    dict(nr=5, titel="Hockstrecksprung", kurz="Hockstreck", faehigkeit="Sprungkraft Beine", farbe="#2f6bd8",
+    dict(nr=5, bild="hockstreck", fotos=["hocke", "streck"], cap=("Unten", "Oben"), foto_format=[0.83, 0.83], titel="Hockstrecksprung", kurz="Hockstreck", faehigkeit="Sprungkraft Beine", farbe="#2f6bd8",
          tint="#e7eefc",
          material="kein Material", einheit="Wdh.", richtung="hoch", grenzen=(24, 20, 15),
          messung="Anzahl in 30 Sekunden",
@@ -199,7 +199,7 @@ STATIONEN = [
                    "Weich landen und sofort wieder in die Hocke. Das ist eine Wiederholung."],
          zaehlen="Es zählt nur, wenn beide Hände unten den Boden berühren und der Körper oben ganz gestreckt ist.",
          achtung="Weich in den Knien landen, nicht auf den Fersen."),
-    dict(nr=6, titel="Pendellauf 4 × 9 m", kurz="Pendellauf", faehigkeit="Schnelligkeit", farbe="#7a4fd6",
+    dict(nr=6, bild="pendel", lehrer=True, titel="Pendellauf 4 × 9 m", kurz="Pendellauf", faehigkeit="Schnelligkeit", farbe="#7a4fd6",
          tint="#efe9fc",
          material="Volleyballfeld, Stoppuhr", einheit="s", richtung="tief", grenzen=(10.8, 11.5, 12.3),
          messung="Zeit, der Lehrer stoppt",
@@ -547,71 +547,107 @@ def build_halle():
 
 KARTEN_CSS = """
 .cardpage{width:min(210mm,100%);margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:6mm;display:grid;gap:6mm}
-.scard{border:2px solid var(--c);border-radius:14px;padding:5mm 6mm 4mm;display:flex;flex-direction:column;gap:3mm;background:#fff}
 .cut{border:0;border-top:1px dashed #b9c2cf;margin:0}
-.scard-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.snum{width:40px;height:40px;background:var(--c);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:0 0 auto}
-.scard-head h2{font-size:23px;flex:1 1 auto;margin:0}
-.schips{display:flex;gap:6px;flex-wrap:wrap}
-.schip{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:20px;color:var(--ink-soft)}
-.schip.strong{border-color:var(--c);color:var(--c);background:var(--t);font-weight:700}
-.pics{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--t);border-radius:10px;padding:2mm 4mm}
-.pics figure{margin:0;width:54mm;max-width:42%;text-align:center}
-.pics figure svg{width:100%;height:auto;display:block}
-.pics .arrow{flex:0 0 30px;width:30px;height:16px}
-.pics figcaption{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--c);font-weight:700}
-.sbody{display:grid;grid-template-columns:1.1fr 1fr;gap:5mm}
-@media (max-width:700px){.sbody{grid-template-columns:1fr}}
-.how h3,.sbox h3{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--c)}
-.how ol{margin:0;padding-left:20px;font-size:15px;line-height:1.4}
-.how li{margin-bottom:5px}
-.sbox{border:1.5px solid var(--c);background:var(--t);border-radius:10px;padding:7px 10px;margin-bottom:8px}
-.sbox p{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
-.sbox.warn{border-color:#b3491f;background:#fbeee6}
-.sbox.warn h3{color:#b3491f}
-.sfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);border-top:1px dotted var(--line);padding-top:4px}
+.scard{border:2px solid var(--c);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.kopf{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:3.2mm 5mm}
+.snum{width:44px;height:44px;background:#fff;color:var(--c);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:0 0 auto}
+.ktitel{flex:1 1 auto;min-width:0}
+.ktitel .faeh{display:block;font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;opacity:.88}
+.ktitel h2{margin:0;font-size:26px;line-height:1.1;color:#fff}
+.kzeit{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);line-height:1}
+.kzeit b{font-size:24px}
+.kzeit span{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.kmitte{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;padding:4mm 5mm 0}
+@media (max-width:700px){.kmitte{grid-template-columns:1fr}}
+.fotos{display:flex;gap:3mm;margin:0}
+.fotos figure{flex:1 1 0;margin:0;position:relative;background:#fde7cd;border-radius:12px;overflow:hidden;aspect-ratio:16/9.2;display:flex;align-items:center;justify-content:center}
+.fotos.zwei figure{aspect-ratio:auto}
+.fotos img{width:100%;height:100%;object-fit:contain;display:block}
+.fotos figcaption{position:absolute;left:8px;top:8px;background:#fff;color:var(--c);font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1.5px solid var(--c)}
+.how h3,.sbox h3,.treppe h3{margin:0 0 6px;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--c)}
+.schritte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.schritte li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;font-size:15px;line-height:1.38}
+.schritte li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--t);color:var(--c);border:1.5px solid var(--c);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.kunten{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:3.5mm;padding:4mm 5mm 3mm}
+@media (max-width:700px){.kunten{grid-template-columns:1fr}}
+.sbox{border-radius:12px;background:var(--t);padding:8px 11px;border-left:5px solid var(--c)}
+.sbox p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.sbox.warn{background:#fdf1e7;border-left-color:#c2551f}
+.sbox.warn h3{color:#c2551f}
+.treppe{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px 6px}
+.stufen{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end}
+.stufe{display:flex;flex-direction:column;justify-content:flex-end}
+.stufe i{display:flex;align-items:center;justify-content:center;border-radius:6px 6px 2px 2px;background:var(--t);border:1.5px solid var(--c);color:var(--c);font-style:normal;font-weight:800;font-size:13px}
+.stufe.top i{background:var(--c);color:#fff}
+.stufe small{display:block;text-align:center;font-size:10.5px;line-height:1.15;color:var(--ink-soft);margin-top:3px;min-height:24px}
+.sfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);border-top:1px dotted var(--line);padding:2mm 5mm 2.5mm}
 .sfoot b{color:var(--c)}
 @media print{
-  @page{size:A4 portrait;margin:10mm}
+  @page{size:A4 portrait;margin:9mm}
   .page-head,.nav,footer.foot{display:none!important}
-  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important;background:#fff!important}
   .cardpage{width:auto;height:auto;margin:0;border:none;border-radius:0;padding:0;display:flex;flex-direction:column;gap:5mm;break-inside:avoid;page-break-inside:avoid}
   .cardpage + .cardpage{page-break-before:always;break-before:page}
-  .scard{height:auto;break-inside:avoid}
-  .sbody{grid-template-columns:1.1fr 1fr!important;flex:1 1 auto}
-  .how ol{font-size:13px;line-height:1.32}
-  .how li{margin-bottom:2px}
-  .scard{padding:3.5mm 5mm 3mm;gap:2.2mm}
-  .snum{width:32px;height:32px;font-size:18px}
-  .scard-head h2{font-size:20px}
-  .pics{padding:1mm 3mm}
-  .pics figure{width:40mm}
-  .sbox{padding:5px 8px;margin-bottom:5px}
-  .sbox p{font-size:12.5px;line-height:1.32}
-  .sbody{gap:4mm}
+  .scard{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kopf{padding:3mm 4mm}
+  .snum{width:36px;height:36px;font-size:20px}
+  .ktitel h2{font-size:24px}
+  .kzeit b{font-size:20px}
+  .kmitte{padding:4mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
+  .schritte li{font-size:14px;line-height:1.36;grid-template-columns:24px 1fr;gap:8px}
+  .schritte li::before{width:24px;height:24px;font-size:12px}
+  .schritte{gap:7px}
+  .kunten{padding:3mm 4mm 2mm;gap:3mm}
+  .sbox{padding:6px 9px}
+  .sbox p{font-size:12.5px;line-height:1.36}
+  .stufe small{font-size:9.5px;min-height:20px}
+  .sfoot{font-size:10.5px;padding:1.5mm 4mm 2mm}
 }
 """
 
 
+def treppe(s):
+    """Punkte-Treppe: was man fuer 1 bis 4 Punkte schaffen muss (aufsteigend)."""
+    texte = list(reversed(baender(s)))  # 1 P, 2 P, 3 P, 4 P
+    hoehen = (18, 28, 38, 48)  # Pixel, damit die Treppe sichtbar ansteigt
+    teile = []
+    for i, (txt, h) in enumerate(zip(texte, hoehen)):
+        cls = "stufe top" if i == 3 else "stufe"
+        teile.append(f'<div class="{cls}"><i style="height:{h}px">{i + 1} P</i><small>{txt}</small></div>')
+    return f'<div class="treppe"><h3>Deine Punkte</h3><div class="stufen">{"".join(teile)}</div></div>'
+
+
 def karte(s):
-    start, ende = bilder(s["nr"])
-    schritte = "".join(f"<li>{x}</li>" for x in s["schritte"])
-    dauer = "beim Lehrer" if s["nr"] == 6 else "30 Sekunden"
+    fotos = s.get("fotos", [s["bild"]])
+    caps = s.get("cap", ("", ""))
+    figs = []
+    for i, f in enumerate(fotos):
+        cap = f'<figcaption>{caps[i]}</figcaption>' if len(fotos) > 1 else ""
+        fmt_ = s.get("foto_format")
+        stil = f' style="flex:{fmt_[i]} 1 0;aspect-ratio:{fmt_[i]}"' if fmt_ else ""
+        figs.append(f'<figure{stil}><img src="bilder/{f}.jpg" alt="{s["titel"]}: {caps[i] if len(fotos) > 1 else "Ausführung"}" loading="lazy">{cap}</figure>')
+    zwei = " zwei" if len(fotos) > 1 else ""
+    schritte = "".join(f"<li><span>{x}</span></li>" for x in s["schritte"])
+    if s.get("lehrer"):
+        uhr = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="#fff" stroke-width="2.4"/>'
+               '<path d="M12 13.5V9.5M9.5 2.8h5M18.6 6.2l1.4-1.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>')
+        zeit = f'<div class="kzeit"><b>{uhr}</b><span>Lehrer</span></div>'
+    else:
+        zeit = '<div class="kzeit"><b>30</b><span>Sek.</span></div>'
     return f"""
   <section class="scard" style="--c:{s['farbe']};--t:{s['tint']}">
-    <header class="scard-head"><div class="snum">{s['nr']}</div><h2>{s['titel']}</h2>
-      <div class="schips"><span class="schip strong">{s['faehigkeit']}</span><span class="schip">{s['material']}</span></div></header>
-    <div class="pics">
-      <figure>{start}<figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="{s['farbe']}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure>{ende}<figcaption>{'Wenden' if s['nr'] == 6 else 'Ende'}</figcaption></figure>
+    <header class="kopf"><div class="snum">{s['nr']}</div>
+      <div class="ktitel"><span class="faeh">{s['faehigkeit']}</span><h2>{s['titel']}</h2></div>{zeit}</header>
+    <div class="kmitte">
+      <div class="fotos{zwei}">{''.join(figs)}</div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte">{schritte}</ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol>{schritte}</ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>{s['zaehlen']}</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>{s['achtung']}</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>{'So wird gemessen' if s.get('lehrer') else 'So zählt dein Partner'}</h3><p>{s['zaehlen']}</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>{s['achtung']}</p></div>
+      {treppe(s)}
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> {s['messung']}</span><span>{dauer} · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> {s['material']} &nbsp;·&nbsp; <b>Gemessen:</b> {s['messung']}</span><span>Fitness-Check Klasse 6</span></footer>
   </section>"""
 
 
@@ -620,7 +656,7 @@ def build_karten():
              for i in range(0, len(STATIONEN), 2)]
     body = head_block(
         "Stationen", "Die sechs Stationen",
-        "Zum Zeigen am iPad oder zum Drucken: 3 Seiten, 2 Karten pro Seite, halbieren und neben die Station legen.",
+        "Zum Zeigen am iPad oder zum Drucken: 3 Seiten, 2 Karten pro Seite, halbieren und neben die Station legen. Auf jeder Karte steht, was es für 1 bis 4 Punkte braucht.",
         ["5 Stationen à 30 s", "Station 6 beim Lehrer", "Partner zählt"],
         '<button class="btn btn-primary" onclick="window.print()">Karten drucken</button>'
         '<a class="btn btn-ghost" href="laufzettel.html">Laufzettel drucken</a>')

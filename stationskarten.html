@@ -15,48 +15,61 @@
 <link rel="stylesheet" href="fitness.css">
 <style>
 .cardpage{width:min(210mm,100%);margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:6mm;display:grid;gap:6mm}
-.scard{border:2px solid var(--c);border-radius:14px;padding:5mm 6mm 4mm;display:flex;flex-direction:column;gap:3mm;background:#fff}
 .cut{border:0;border-top:1px dashed #b9c2cf;margin:0}
-.scard-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.snum{width:40px;height:40px;background:var(--c);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:0 0 auto}
-.scard-head h2{font-size:23px;flex:1 1 auto;margin:0}
-.schips{display:flex;gap:6px;flex-wrap:wrap}
-.schip{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:20px;color:var(--ink-soft)}
-.schip.strong{border-color:var(--c);color:var(--c);background:var(--t);font-weight:700}
-.pics{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--t);border-radius:10px;padding:2mm 4mm}
-.pics figure{margin:0;width:54mm;max-width:42%;text-align:center}
-.pics figure svg{width:100%;height:auto;display:block}
-.pics .arrow{flex:0 0 30px;width:30px;height:16px}
-.pics figcaption{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--c);font-weight:700}
-.sbody{display:grid;grid-template-columns:1.1fr 1fr;gap:5mm}
-@media (max-width:700px){.sbody{grid-template-columns:1fr}}
-.how h3,.sbox h3{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--c)}
-.how ol{margin:0;padding-left:20px;font-size:15px;line-height:1.4}
-.how li{margin-bottom:5px}
-.sbox{border:1.5px solid var(--c);background:var(--t);border-radius:10px;padding:7px 10px;margin-bottom:8px}
-.sbox p{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
-.sbox.warn{border-color:#b3491f;background:#fbeee6}
-.sbox.warn h3{color:#b3491f}
-.sfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);border-top:1px dotted var(--line);padding-top:4px}
+.scard{border:2px solid var(--c);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.kopf{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:3.2mm 5mm}
+.snum{width:44px;height:44px;background:#fff;color:var(--c);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:0 0 auto}
+.ktitel{flex:1 1 auto;min-width:0}
+.ktitel .faeh{display:block;font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;opacity:.88}
+.ktitel h2{margin:0;font-size:26px;line-height:1.1;color:#fff}
+.kzeit{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);line-height:1}
+.kzeit b{font-size:24px}
+.kzeit span{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.kmitte{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;padding:4mm 5mm 0}
+@media (max-width:700px){.kmitte{grid-template-columns:1fr}}
+.fotos{display:flex;gap:3mm;margin:0}
+.fotos figure{flex:1 1 0;margin:0;position:relative;background:#fde7cd;border-radius:12px;overflow:hidden;aspect-ratio:16/9.2;display:flex;align-items:center;justify-content:center}
+.fotos.zwei figure{aspect-ratio:auto}
+.fotos img{width:100%;height:100%;object-fit:contain;display:block}
+.fotos figcaption{position:absolute;left:8px;top:8px;background:#fff;color:var(--c);font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1.5px solid var(--c)}
+.how h3,.sbox h3,.treppe h3{margin:0 0 6px;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--c)}
+.schritte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.schritte li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;font-size:15px;line-height:1.38}
+.schritte li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--t);color:var(--c);border:1.5px solid var(--c);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.kunten{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:3.5mm;padding:4mm 5mm 3mm}
+@media (max-width:700px){.kunten{grid-template-columns:1fr}}
+.sbox{border-radius:12px;background:var(--t);padding:8px 11px;border-left:5px solid var(--c)}
+.sbox p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.sbox.warn{background:#fdf1e7;border-left-color:#c2551f}
+.sbox.warn h3{color:#c2551f}
+.treppe{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px 6px}
+.stufen{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end}
+.stufe{display:flex;flex-direction:column;justify-content:flex-end}
+.stufe i{display:flex;align-items:center;justify-content:center;border-radius:6px 6px 2px 2px;background:var(--t);border:1.5px solid var(--c);color:var(--c);font-style:normal;font-weight:800;font-size:13px}
+.stufe.top i{background:var(--c);color:#fff}
+.stufe small{display:block;text-align:center;font-size:10.5px;line-height:1.15;color:var(--ink-soft);margin-top:3px;min-height:24px}
+.sfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);border-top:1px dotted var(--line);padding:2mm 5mm 2.5mm}
 .sfoot b{color:var(--c)}
 @media print{
-  @page{size:A4 portrait;margin:10mm}
+  @page{size:A4 portrait;margin:9mm}
   .page-head,.nav,footer.foot{display:none!important}
-  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important;background:#fff!important}
   .cardpage{width:auto;height:auto;margin:0;border:none;border-radius:0;padding:0;display:flex;flex-direction:column;gap:5mm;break-inside:avoid;page-break-inside:avoid}
   .cardpage + .cardpage{page-break-before:always;break-before:page}
-  .scard{height:auto;break-inside:avoid}
-  .sbody{grid-template-columns:1.1fr 1fr!important;flex:1 1 auto}
-  .how ol{font-size:13px;line-height:1.32}
-  .how li{margin-bottom:2px}
-  .scard{padding:3.5mm 5mm 3mm;gap:2.2mm}
-  .snum{width:32px;height:32px;font-size:18px}
-  .scard-head h2{font-size:20px}
-  .pics{padding:1mm 3mm}
-  .pics figure{width:40mm}
-  .sbox{padding:5px 8px;margin-bottom:5px}
-  .sbox p{font-size:12.5px;line-height:1.32}
-  .sbody{gap:4mm}
+  .scard{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kopf{padding:3mm 4mm}
+  .snum{width:36px;height:36px;font-size:20px}
+  .ktitel h2{font-size:24px}
+  .kzeit b{font-size:20px}
+  .kmitte{padding:4mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
+  .schritte li{font-size:14px;line-height:1.36;grid-template-columns:24px 1fr;gap:8px}
+  .schritte li::before{width:24px;height:24px;font-size:12px}
+  .schritte{gap:7px}
+  .kunten{padding:3mm 4mm 2mm;gap:3mm}
+  .sbox{padding:6px 9px}
+  .sbox p{font-size:12.5px;line-height:1.36}
+  .stufe small{font-size:9.5px;min-height:20px}
+  .sfoot{font-size:10.5px;padding:1.5mm 4mm 2mm}
 }
 </style>
 </head>
@@ -66,98 +79,92 @@
 <nav aria-label="Hauptnavigation"><ul><li><a class="link" href="index.html">Stunde</a></li><li><a class="link" href="halle.html">Halle</a></li><li><a class="link" href="stationskarten.html" aria-current="page">Stationen</a></li><li><a class="link" href="timer.html">Timer</a></li><li><a class="link" href="bewertung.html">Bewertung</a></li></ul></nav>
 </div></header>
 <main class="fit"><div class="wrap">
-<div class="page-head"><div class="crumb"><a href="index.html">Fitness-Check Klasse 6</a> &nbsp;/&nbsp; Stationen</div><h1>Die sechs Stationen</h1><p class="goal">Zum Zeigen am iPad oder zum Drucken: 3 Seiten, 2 Karten pro Seite, halbieren und neben die Station legen.</p><div class="facts"><span class="tag">5 Stationen à 30 s</span><span class="tag">Station 6 beim Lehrer</span><span class="tag">Partner zählt</span></div><div class="page-actions no-print"><button class="btn btn-primary" onclick="window.print()">Karten drucken</button><a class="btn btn-ghost" href="laufzettel.html">Laufzettel drucken</a></div></div><div class="cardpage">
+<div class="page-head"><div class="crumb"><a href="index.html">Fitness-Check Klasse 6</a> &nbsp;/&nbsp; Stationen</div><h1>Die sechs Stationen</h1><p class="goal">Zum Zeigen am iPad oder zum Drucken: 3 Seiten, 2 Karten pro Seite, halbieren und neben die Station legen. Auf jeder Karte steht, was es für 1 bis 4 Punkte braucht.</p><div class="facts"><span class="tag">5 Stationen à 30 s</span><span class="tag">Station 6 beim Lehrer</span><span class="tag">Partner zählt</span></div><div class="page-actions no-print"><button class="btn btn-primary" onclick="window.print()">Karten drucken</button><a class="btn btn-ghost" href="laufzettel.html">Laufzettel drucken</a></div></div><div class="cardpage">
   <section class="scard" style="--c:#e0453a;--t:#fdecea">
-    <header class="scard-head"><div class="snum">1</div><h2>Liegestütz</h2>
-      <div class="schips"><span class="schip strong">Kraft Arme</span><span class="schip">1 Matte</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="8" y="91.2" width="116" height="3.3" rx="1.4" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/><ellipse cx="70.0" cy="95.4" rx="43.0" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="71,75 54,81 38,91 34,93.5" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,68 71,75" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,68 96,81 96,93" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="64" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#e0453a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="8" y="91.2" width="116" height="3.3" rx="1.4" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/><ellipse cx="70.5" cy="95.4" rx="43.5" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="71,89 54,91.5 38,93 34,93.8" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,84 71,89" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,84 84,89 96,93" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="107" cy="81" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Ende</figcaption></figure>
+    <header class="kopf"><div class="snum">1</div>
+      <div class="ktitel"><span class="faeh">Kraft Arme</span><h2>Liegestütz</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <div class="kmitte">
+      <div class="fotos"><figure><img src="bilder/liegestuetz.jpg" alt="Liegestütz: Ausführung" loading="lazy"></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Hände schulterbreit, Körper gerade wie ein Brett.</span></li><li><span>Runter, bis die Brust die Faust deines Partners berührt.</span></li><li><span>Arme wieder ganz durchstrecken. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>Hände schulterbreit, Körper gerade wie ein Brett.</li><li>Runter, bis die Brust die Faust deines Partners berührt.</li><li>Arme wieder ganz durchstrecken. Das ist eine Wiederholung.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner kniet daneben und legt eine Faust unter deine Brust. Es zählen nur Wiederholungen mit Brust an der Faust und gestreckten Armen.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Der Po hängt nicht durch und zeigt nicht nach oben.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner kniet daneben und legt eine Faust unter deine Brust. Es zählen nur Wiederholungen mit Brust an der Faust und gestreckten Armen.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Der Po hängt nicht durch und zeigt nicht nach oben.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 6</small></div><div class="stufe"><i style="height:28px">2 P</i><small>6 bis 9</small></div><div class="stufe"><i style="height:38px">3 P</i><small>10 bis 13</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 14 Wdh.</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>30 Sekunden · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> 1 Matte &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 6</span></footer>
   </section><hr class="cut">
   <section class="scard" style="--c:#d9822b;--t:#fcf0e3">
-    <header class="scard-head"><div class="snum">2</div><h2>Sit-ups</h2>
-      <div class="schips"><span class="schip strong">Kraft Bauch</span><span class="schip">1 Matte</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="10" y="91.2" width="112" height="3.3" rx="1.4" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/><ellipse cx="71.5" cy="95.4" rx="42.5" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="70,88.5 57,76 43,89 36,91" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,88 70,88.5" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="96,88 101,80 104,84" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="107" cy="86" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="10" y="91.2" width="112" height="3.3" rx="1.4" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/><ellipse cx="54.0" cy="95.4" rx="25.0" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="72,87 56,77 43,89 36,91" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="63,64 72,87" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="63,64 55,70 53,63" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="55" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Ende</figcaption></figure>
+    <header class="kopf"><div class="snum">2</div>
+      <div class="ktitel"><span class="faeh">Kraft Bauch</span><h2>Sit-ups</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <div class="kmitte">
+      <div class="fotos"><figure><img src="bilder/situps.jpg" alt="Sit-ups: Ausführung" loading="lazy"></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Auf den Rücken legen, Knie anwinkeln.</span></li><li><span>Fingerspitzen an die Schläfen, Ellbogen zeigen zur Seite.</span></li><li><span>Hoch, bis die Ellbogen die Knie berühren, dann wieder ganz ablegen.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>Auf den Rücken legen, Knie anwinkeln.</li><li>Fingerspitzen an die Schläfen, Ellbogen zeigen zur Seite.</li><li>Hoch, bis die Ellbogen die Knie berühren, dann wieder ganz ablegen.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner hält deine Füße am Boden fest und zählt laut. Es zählt nur, wenn die Ellbogen die Knie berühren und die Schultern wieder die Matte.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Nicht mit den Händen am Kopf ziehen.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner hält deine Füße am Boden fest und zählt laut. Es zählt nur, wenn die Ellbogen die Knie berühren und die Schultern wieder die Matte.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Nicht mit den Händen am Kopf ziehen.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 14</small></div><div class="stufe"><i style="height:28px">2 P</i><small>14 bis 18</small></div><div class="stufe"><i style="height:38px">3 P</i><small>19 bis 23</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 24 Wdh.</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>30 Sekunden · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> 1 Matte &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 6</span></footer>
   </section></div>
 <div class="cardpage">
   <section class="scard" style="--c:#c43d74;--t:#fbe9f1">
-    <header class="scard-head"><div class="snum">3</div><h2>Seitsprung über die Linie</h2>
-      <div class="schips"><span class="schip strong">Koordination, Tempo</span><span class="schip">eine Hallenlinie</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="62.5" y="91.5" width="5" height="4.5" rx="1" fill="#e0453a"/><ellipse cx="44.5" cy="95.4" rx="14.5" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="45,63 40,78 41,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="45,63 49,78 48,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="44,40 45,63" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="44,40 37,51 40,59" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="44,40 52,51 49,59" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="32" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#c43d74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><rect x="62.5" y="91.5" width="5" height="4.5" rx="1" fill="#e0453a"/><path d="M46 90 Q67.0 62 88 84" fill="none" stroke="#9aa5b4" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="86.5" cy="95.4" rx="8.7" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="87,56 82,71 83,87" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="87,56 91,71 90,87" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="86,33 87,56" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="86,33 79,44 82,52" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="86,33 94,44 91,52" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="25" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Ende</figcaption></figure>
+    <header class="kopf"><div class="snum">3</div>
+      <div class="ktitel"><span class="faeh">Koordination, Tempo</span><h2>Seitsprung über die Linie</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <div class="kmitte">
+      <div class="fotos"><figure><img src="bilder/seitsprung.jpg" alt="Seitsprung über die Linie: Ausführung" loading="lazy"></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Füße geschlossen neben eine Hallenlinie stellen.</span></li><li><span>Beidbeinig seitlich über die Linie springen und wieder zurück.</span></li><li><span>So schnell wie möglich, die Füße bleiben zusammen.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>Füße geschlossen neben eine Hallenlinie stellen.</li><li>Beidbeinig seitlich über die Linie springen und wieder zurück.</li><li>So schnell wie möglich, die Füße bleiben zusammen.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Jede Landung auf der anderen Seite zählt 1. Berührst du die Linie, zählt der Sprung nicht.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Klein und flach springen, nicht hoch. Das spart Kraft.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Jede Landung auf der anderen Seite zählt 1. Berührst du die Linie, zählt der Sprung nicht.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Klein und flach springen, nicht hoch. Das spart Kraft.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 40</small></div><div class="stufe"><i style="height:28px">2 P</i><small>40 bis 51</small></div><div class="stufe"><i style="height:38px">3 P</i><small>52 bis 63</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 64 Sprünge</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>30 Sekunden · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> eine Hallenlinie &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 6</span></footer>
   </section><hr class="cut">
   <section class="scard" style="--c:#2f8f6b;--t:#e5f4ee">
-    <header class="scard-head"><div class="snum">4</div><h2>Hampelmann</h2>
-      <div class="schips"><span class="schip strong">Ausdauer</span><span class="schip">kein Material</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><ellipse cx="65.0" cy="95.4" rx="15.0" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="65,58 62,76 61,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,58 68,76 69,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,30 65,58" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,30 59,44 57,58" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,30 71,44 73,58" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="22" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#2f8f6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><ellipse cx="65.0" cy="95.4" rx="27.0" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="65,60 54,77 45,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,60 76,77 85,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,32 65,60" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,32 55,20 62,9" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,32 75,20 68,9" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="24" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Ende</figcaption></figure>
+    <header class="kopf"><div class="snum">4</div>
+      <div class="ktitel"><span class="faeh">Ausdauer</span><h2>Hampelmann</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <div class="kmitte">
+      <div class="fotos zwei"><figure style="flex:0.83 1 0;aspect-ratio:0.83"><img src="bilder/hampelmann-zu.jpg" alt="Hampelmann: Start" loading="lazy"><figcaption>Start</figcaption></figure><figure style="flex:0.83 1 0;aspect-ratio:0.83"><img src="bilder/hampelmann-auf.jpg" alt="Hampelmann: Auf" loading="lazy"><figcaption>Auf</figcaption></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Gerade hinstellen, Arme unten, Füße zusammen.</span></li><li><span>Hochspringen: Beine auseinander, Hände über dem Kopf zusammen.</span></li><li><span>Zurückspringen in die Grundstellung. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>Gerade hinstellen, Arme unten, Füße zusammen.</li><li>Hochspringen: Beine auseinander, Hände über dem Kopf zusammen.</li><li>Zurückspringen in die Grundstellung. Das ist eine Wiederholung.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Nur zählen, wenn sich die Hände über dem Kopf berühren und die Füße wieder ganz zusammenkommen.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Im gleichen Takt bleiben, nicht hetzen und dann stehen bleiben.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Nur zählen, wenn sich die Hände über dem Kopf berühren und die Füße wieder ganz zusammenkommen.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Im gleichen Takt bleiben, nicht hetzen und dann stehen bleiben.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 25</small></div><div class="stufe"><i style="height:28px">2 P</i><small>25 bis 31</small></div><div class="stufe"><i style="height:38px">3 P</i><small>32 bis 37</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 38 Wdh.</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>30 Sekunden · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> kein Material &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 6</span></footer>
   </section></div>
 <div class="cardpage">
   <section class="scard" style="--c:#2f6bd8;--t:#e7eefc">
-    <header class="scard-head"><div class="snum">5</div><h2>Hockstrecksprung</h2>
-      <div class="schips"><span class="schip strong">Sprungkraft Beine</span><span class="schip">kein Material</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><ellipse cx="60.0" cy="95.4" rx="17.0" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="50,80 66,81 56,94 63,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,64 50,80" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="65,64 66,78 66,93" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="58" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#2f6bd8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><line x1="62" y1="88" x2="62" y2="93" stroke="#9aa5b4" stroke-width="1.6" stroke-dasharray="2 2"/><ellipse cx="69.5" cy="95.4" rx="8.7" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="62,48 62,66 62,82 68,84" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,22 62,48" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,22 71,18 77,6" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="14" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Ende</figcaption></figure>
+    <header class="kopf"><div class="snum">5</div>
+      <div class="ktitel"><span class="faeh">Sprungkraft Beine</span><h2>Hockstrecksprung</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <div class="kmitte">
+      <div class="fotos zwei"><figure style="flex:0.83 1 0;aspect-ratio:0.83"><img src="bilder/hocke.jpg" alt="Hockstrecksprung: Unten" loading="lazy"><figcaption>Unten</figcaption></figure><figure style="flex:0.83 1 0;aspect-ratio:0.83"><img src="bilder/streck.jpg" alt="Hockstrecksprung: Oben" loading="lazy"><figcaption>Oben</figcaption></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>In die Hocke gehen, beide Hände berühren den Boden.</span></li><li><span>Explosiv hochspringen und den ganzen Körper strecken, Arme nach oben.</span></li><li><span>Weich landen und sofort wieder in die Hocke. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>In die Hocke gehen, beide Hände berühren den Boden.</li><li>Explosiv hochspringen und den ganzen Körper strecken, Arme nach oben.</li><li>Weich landen und sofort wieder in die Hocke. Das ist eine Wiederholung.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Es zählt nur, wenn beide Hände unten den Boden berühren und der Körper oben ganz gestreckt ist.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Weich in den Knien landen, nicht auf den Fersen.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Es zählt nur, wenn beide Hände unten den Boden berühren und der Körper oben ganz gestreckt ist.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Weich in den Knien landen, nicht auf den Fersen.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 15</small></div><div class="stufe"><i style="height:28px">2 P</i><small>15 bis 19</small></div><div class="stufe"><i style="height:38px">3 P</i><small>20 bis 23</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 24 Wdh.</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>30 Sekunden · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> kein Material &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 6</span></footer>
   </section><hr class="cut">
   <section class="scard" style="--c:#7a4fd6;--t:#efe9fc">
-    <header class="scard-head"><div class="snum">6</div><h2>Pendellauf 4 × 9 m</h2>
-      <div class="schips"><span class="schip strong">Schnelligkeit</span><span class="schip">Volleyballfeld, Stoppuhr</span></div></header>
-    <div class="pics">
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><line x1="14" y1="82" x2="14" y2="96" stroke="#e0453a" stroke-width="2.4"/><line x1="118" y1="82" x2="118" y2="96" stroke="#e0453a" stroke-width="2.4"/><ellipse cx="67.5" cy="95.4" rx="9.9" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="58,58 52,76 44,89 48,94" fill="none" stroke="#aab4c2" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="58,58 70,70 66,86 73,84" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,34 58,58" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,34 70,45 77,40" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="26" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Start</figcaption></figure>
-      <svg class="arrow" viewBox="0 0 30 16" width="30" height="16" aria-hidden="true"><path d="M2 8h22m-6-6 6 6-6 6" fill="none" stroke="#7a4fd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <figure><svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="2" y1="96.4" x2="128" y2="96.4" stroke="#c9d1dc" stroke-width="1.4"/><line x1="14" y1="82" x2="14" y2="96" stroke="#e0453a" stroke-width="2.4"/><line x1="118" y1="82" x2="118" y2="96" stroke="#e0453a" stroke-width="2.4"/><ellipse cx="101.5" cy="95.4" rx="22.5" ry="2.6" fill="#1f2a3a" opacity="0.13"/><polyline points="86,60 95,76 90,94 97,94" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="101,58 86,60" fill="none" stroke="#1c2430" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="101,58 108,74 117,92" fill="none" stroke="#1c2430" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="62" r="7.4" fill="#1c2430" stroke="#fff" stroke-width="2.6"/></svg><figcaption>Wenden</figcaption></figure>
+    <header class="kopf"><div class="snum">6</div>
+      <div class="ktitel"><span class="faeh">Schnelligkeit</span><h2>Pendellauf 4 × 9 m</h2></div><div class="kzeit"><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 13.5V9.5M9.5 2.8h5M18.6 6.2l1.4-1.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></b><span>Lehrer</span></div></header>
+    <div class="kmitte">
+      <div class="fotos"><figure><img src="bilder/pendel.jpg" alt="Pendellauf 4 × 9 m: Ausführung" loading="lazy"></figure></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Start hinter der Seitenlinie des Volleyballfelds. Auf "Los" zur anderen Seitenlinie sprinten.</span></li><li><span>Die Linie mit der Hand antippen, umdrehen, zurücksprinten.</span></li><li><span>Viermal laufen (hin, zurück, hin, zurück). Nach dem vierten Lauf ins Ziel durchsprinten.</span></li></ol></div>
     </div>
-    <div class="sbody">
-      <div class="how"><h3>So geht es</h3><ol><li>Start hinter der Seitenlinie des Volleyballfelds. Auf "Los" zur anderen Seitenlinie sprinten.</li><li>Die Linie mit der Hand antippen, umdrehen, zurücksprinten.</li><li>Viermal laufen (hin, zurück, hin, zurück). Nach dem vierten Lauf ins Ziel durchsprinten.</li></ol></div>
-      <div><div class="sbox"><h3>So zählt dein Partner</h3><p>Station beim Lehrer: Er gibt das Startsignal und stoppt die Zeit. Wer die Linie nicht mit der Hand berührt, läuft nochmal.</p></div>
-        <div class="sbox warn"><h3>Achtung</h3><p>Beim Wenden tief gehen. Nach dem Ziel auslaufen, nicht abrupt stoppen.</p></div></div>
+    <div class="kunten">
+      <div class="sbox"><h3>So wird gemessen</h3><p>Station beim Lehrer: Er gibt das Startsignal und stoppt die Zeit. Wer die Linie nicht mit der Hand berührt, läuft nochmal.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Beim Wenden tief gehen. Nach dem Ziel auslaufen, nicht abrupt stoppen.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>über 12,3 s</small></div><div class="stufe"><i style="height:28px">2 P</i><small>bis 12,3 s</small></div><div class="stufe"><i style="height:38px">3 P</i><small>bis 11,5 s</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>bis 10,8 s</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Gemessen:</b> Zeit, der Lehrer stoppt</span><span>beim Lehrer · Fitness-Check Klasse 6</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> Volleyballfeld, Stoppuhr &nbsp;·&nbsp; <b>Gemessen:</b> Zeit, der Lehrer stoppt</span><span>Fitness-Check Klasse 6</span></footer>
   </section></div>
 </div></main>
 <footer class="foot"><div class="wrap"><span>Sport Klasse 6 · Fitness-Check · Note Fitness und Kraft</span><span>Richtwerte: eigene Werte für 12-Jährige, keine amtliche Tabelle</span></div></footer>
