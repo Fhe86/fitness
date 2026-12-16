@@ -42,12 +42,21 @@
 @media print{
   @page{size:A4 portrait;margin:10mm}
   .page-head,.nav,footer.foot{display:none!important}
-  main .wrap{width:100%}
-  .cardpage{width:auto;height:262mm;margin:0;border:none;border-radius:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;overflow:hidden}
+  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  .cardpage{width:auto;height:auto;margin:0;border:none;border-radius:0;padding:0;display:flex;flex-direction:column;gap:5mm;break-inside:avoid;page-break-inside:avoid}
   .cardpage + .cardpage{page-break-before:always;break-before:page}
-  .scard{height:127mm;overflow:hidden}
+  .scard{height:auto;break-inside:avoid}
   .sbody{grid-template-columns:1.1fr 1fr!important;flex:1 1 auto}
-  .how ol{font-size:14.5px}
+  .how ol{font-size:13px;line-height:1.32}
+  .how li{margin-bottom:2px}
+  .scard{padding:3.5mm 5mm 3mm;gap:2.2mm}
+  .snum{width:32px;height:32px;font-size:18px}
+  .scard-head h2{font-size:20px}
+  .pics{padding:1mm 3mm}
+  .pics figure{width:40mm}
+  .sbox{padding:5px 8px;margin-bottom:5px}
+  .sbox p{font-size:12.5px;line-height:1.32}
+  .sbody{gap:4mm}
 }
 </style>
 </head>

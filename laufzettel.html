@@ -37,10 +37,14 @@ table.lzt td.lehrer{background:#f4f1ee;text-align:center;vertical-align:middle}
 @media print{
   @page{size:A4 portrait;margin:10mm}
   .page-head,.nav,footer.foot{display:none!important}
-  main .wrap{width:100%}
-  .sheet{width:auto;height:262mm;margin:0;padding:0;border:none;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;overflow:hidden}
+  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  .sheet{width:auto;height:auto;margin:0;padding:0;border:none;display:flex;flex-direction:column;gap:6mm;break-inside:avoid;page-break-inside:avoid}
   .sheet + .sheet{page-break-before:always;break-before:page}
-  .lz{height:126mm;overflow:hidden}
+  .lz{height:auto;break-inside:avoid}
+  table.lzt td{height:8mm;padding:1px 6px}
+  .names div{padding-top:8px}
+  .sheet{gap:4mm!important}
+  .lz{gap:2.2mm}
 }
 </style>
 </head>
