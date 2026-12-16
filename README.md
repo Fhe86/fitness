@@ -8,12 +8,14 @@ Eine Doppelstunde mit Note für den Block "Fitness und Kraft" (Halbjahresplan Sp
 |---|---|---|
 | 1 Liegestütz | Anzahl in 30 s | 14 / 10 / 6 |
 | 2 Sit-ups | Anzahl in 30 s | 24 / 19 / 14 |
-| 3 Seitsprung über eine Hallenlinie | Anzahl in 30 s | 64 / 52 / 40 |
-| 4 Hampelmann | Anzahl in 30 s | 38 / 32 / 25 |
-| 5 Hockstrecksprung | Anzahl in 30 s | 24 / 20 / 15 |
+| 3 Seitsprung über eine Hallenlinie (hin und zurück = 1) | Anzahl in 30 s | 32 / 26 / 20 |
+| 4 Hampelmann (Klatschen über dem Kopf zählt) | Anzahl in 30 s | 38 / 32 / 25 |
+| 5 Hockstrecksprung (Klatschen über dem Kopf zählt) | Anzahl in 30 s | 24 / 20 / 15 |
 | 6 Pendellauf 4 × 9 m (Volleyballfeld-Breite) | s, Lehrer stoppt | 10,8 / 11,5 / 12,3 |
 
 Eigene Richtwerte für 12-jährige Jungen, keine amtliche Tabelle. 0 Punkte nur bei Verweigerung ("x").
+
+Stationskarten seit 16.12.2026 mit Bildern, Zeile "1 Wdh. =" und Punkte-Treppe (Layout wie Fitness 8).
 
 ## Seiten (Reiter)
 

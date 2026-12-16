@@ -175,29 +175,29 @@ STATIONEN = [
          achtung="Nicht mit den Händen am Kopf ziehen."),
     dict(nr=3, bild="seitsprung", titel="Seitsprung über die Linie", kurz="Seitsprung", faehigkeit="Koordination, Tempo",
          farbe="#c43d74", tint="#fbe9f1",
-         material="eine Hallenlinie", einheit="Sprünge", richtung="hoch", grenzen=(64, 52, 40),
+         material="eine Hallenlinie", einheit="Wdh.", richtung="hoch", grenzen=(32, 26, 20),
          messung="Anzahl in 30 Sekunden",
          schritte=["Füße geschlossen neben eine Hallenlinie stellen.",
                    "Beidbeinig seitlich über die Linie springen und wieder zurück.",
-                   "So schnell wie möglich, die Füße bleiben zusammen."],
-         zaehlen="Jede Landung auf der anderen Seite zählt 1. Berührst du die Linie, zählt der Sprung nicht.",
+                   "So schnell wie möglich, die Füße bleiben zusammen. Hin und zurück ist eine Wiederholung."],
+         zaehlen="Einmal hin und wieder zurück zählt 1. Der Partner zählt nur, wenn du wieder auf der Startseite landest. Berührst du dabei die Linie, zählt dieser Sprung nicht.",
          achtung="Klein und flach springen, nicht hoch. Das spart Kraft."),
     dict(nr=4, bild="hampelmann", fotos=["hampelmann-zu", "hampelmann-auf"], cap=("Start", "Auf"), foto_format=[0.83, 0.83], titel="Hampelmann", kurz="Hampelmann", faehigkeit="Ausdauer", farbe="#2f8f6b", tint="#e5f4ee",
          material="kein Material", einheit="Wdh.", richtung="hoch", grenzen=(38, 32, 25),
          messung="Anzahl in 30 Sekunden",
          schritte=["Gerade hinstellen, Arme unten, Füße zusammen.",
-                   "Hochspringen: Beine auseinander, Hände über dem Kopf zusammen.",
+                   "Hochspringen: Beine auseinander, über dem Kopf in die Hände klatschen.",
                    "Zurückspringen in die Grundstellung. Das ist eine Wiederholung."],
-         zaehlen="Nur zählen, wenn sich die Hände über dem Kopf berühren und die Füße wieder ganz zusammenkommen.",
+         zaehlen="Der Partner zählt jedes Klatschen über dem Kopf. Es zählt nur, wenn die Füße dazwischen wieder ganz zusammenkommen.",
          achtung="Im gleichen Takt bleiben, nicht hetzen und dann stehen bleiben."),
     dict(nr=5, bild="hockstreck", fotos=["hocke", "streck"], cap=("Unten", "Oben"), foto_format=[0.83, 0.83], titel="Hockstrecksprung", kurz="Hockstreck", faehigkeit="Sprungkraft Beine", farbe="#2f6bd8",
          tint="#e7eefc",
          material="kein Material", einheit="Wdh.", richtung="hoch", grenzen=(24, 20, 15),
          messung="Anzahl in 30 Sekunden",
          schritte=["In die Hocke gehen, beide Hände berühren den Boden.",
-                   "Explosiv hochspringen und den ganzen Körper strecken, Arme nach oben.",
+                   "Explosiv hochspringen, den Körper strecken und über dem Kopf klatschen.",
                    "Weich landen und sofort wieder in die Hocke. Das ist eine Wiederholung."],
-         zaehlen="Es zählt nur, wenn beide Hände unten den Boden berühren und der Körper oben ganz gestreckt ist.",
+         zaehlen="Der Partner zählt jedes Klatschen über dem Kopf. Es zählt nur, wenn vorher beide Hände unten den Boden berührt haben.",
          achtung="Weich in den Knien landen, nicht auf den Fersen."),
     dict(nr=6, bild="pendel", lehrer=True, titel="Pendellauf 4 × 9 m", kurz="Pendellauf", faehigkeit="Schnelligkeit", farbe="#7a4fd6",
          tint="#efe9fc",
@@ -209,6 +209,12 @@ STATIONEN = [
          zaehlen="Station beim Lehrer: Er gibt das Startsignal und stoppt die Zeit. Wer die Linie nicht mit der Hand berührt, läuft nochmal.",
          achtung="Beim Wenden tief gehen. Nach dem Ziel auslaufen, nicht abrupt stoppen."),
 ]
+
+
+# Was genau 1 Wiederholung ist (steht gross auf Karte und Laufzettel).
+EINS = {1: ('1 Wdh.', 'Brust berührt die Faust, dann Arme ganz durchgestreckt.'), 2: ('1 Wdh.', 'Ellbogen berühren die Knie, dann Schultern zurück auf die Matte.'), 3: ('1 Wdh.', 'einmal über die Linie und wieder zurück.'), 4: ('1 Wdh.', 'über dem Kopf klatschen, dann Füße wieder ganz zusammen.'), 5: ('1 Wdh.', 'beide Hände am Boden, dann oben über dem Kopf klatschen.'), 6: ('Gewertet', 'die Zeit für 4 × 9 m. Jede Linie mit der Hand berührt, sonst nochmal.')}
+for _s in STATIONEN:
+    _s["eins"] = EINS[_s["nr"]]
 
 
 def fmt(v):
@@ -319,7 +325,7 @@ ABLAUF = [
          note="Fehlt jemand oder sind es 9 Schüler: ein Dreier-Duo. Der Dritte testet in der Phase \"Eintragen und weiter\", du stoppst 30 s auf dem Handy."),
     dict(zeit="15 bis 28", art="Erklären", titel="Stationen zeigen und Proberunde",
          aufbau="Alle gehen gemeinsam von Station zu Station. Die Stationskarten liegen schon aus.",
-         punkte=["An jeder Station machst du die Übung einmal vor und sagst die <b>Zählregel</b>: Faust unter der Brust, Ellbogen an die Knie, Linie nicht berühren, Hände am Boden.",
+         punkte=["An jeder Station machst du die Übung einmal vor und sagst die <b>Zählregel</b>: Faust unter der Brust, Ellbogen an die Knie, Seitsprung hin und zurück zählt 1, oben klatschen, Hände am Boden.",
                  "Am Pendellauf zeigst du einmal den Weg: Linie antippen, viermal laufen.",
                  "Dann <b>Proberunde</b> mit dem Timer (Modus Probe): 10 Sekunden ausprobieren, 20 Sekunden weiter. Nur Technik, nicht zählen."],
          merk="Nur saubere Wiederholungen zählen."),
@@ -557,6 +563,8 @@ KARTEN_CSS = """
 .kzeit{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);line-height:1}
 .kzeit b{font-size:24px}
 .kzeit span{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.eins{display:flex;align-items:center;gap:10px;margin:3.5mm 5mm 0;padding:7px 12px;border-radius:12px;background:var(--t);border:2px solid var(--c);font-size:16px;line-height:1.3;font-weight:600;color:var(--ink)}
+.eins b{flex:0 0 auto;background:var(--c);color:#fff;border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800;white-space:nowrap}
 .kmitte{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;padding:4mm 5mm 0}
 @media (max-width:700px){.kmitte{grid-template-columns:1fr}}
 .fotos{display:flex;gap:3mm;margin:0}
@@ -593,7 +601,23 @@ KARTEN_CSS = """
   .snum{width:36px;height:36px;font-size:20px}
   .ktitel h2{font-size:24px}
   .kzeit b{font-size:20px}
-  .kmitte{padding:4mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
+  .eins{margin:3mm 4mm 0;font-size:14px;padding:5px 10px}
+  .fotos figure{aspect-ratio:16/7.4}
+  .fotos.zwei{height:44mm}
+  .fotos.zwei figure{aspect-ratio:auto!important;height:100%}
+  .kmitte{grid-template-columns:1.12fr 1fr!important}
+  .kunten{grid-template-columns:1.3fr 1fr 1fr}
+  .sfoot{display:none}
+  .scard{padding-bottom:1mm}
+  .stufe small{min-height:0}
+  .cardpage{gap:4mm!important}
+  .kopf{padding:2.2mm 4mm}
+  .snum{width:34px;height:34px}
+  .kunten{padding:2.5mm 4mm 1.5mm}
+  .schritte li{font-size:13.5px;line-height:1.3}
+  .sbox p{font-size:12px;line-height:1.3}
+  .eins b{font-size:12px}
+  .kmitte{padding:3mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
   .schritte li{font-size:14px;line-height:1.36;grid-template-columns:24px 1fr;gap:8px}
   .schritte li::before{width:24px;height:24px;font-size:12px}
   .schritte{gap:7px}
@@ -638,6 +662,7 @@ def karte(s):
   <section class="scard" style="--c:{s['farbe']};--t:{s['tint']}">
     <header class="kopf"><div class="snum">{s['nr']}</div>
       <div class="ktitel"><span class="faeh">{s['faehigkeit']}</span><h2>{s['titel']}</h2></div>{zeit}</header>
+    <p class="eins"><b>{s['eins'][0]} =</b><span>{s['eins'][1]}</span></p>
     <div class="kmitte">
       <div class="fotos{zwei}">{''.join(figs)}</div>
       <div class="how"><h3>So geht es</h3><ol class="schritte">{schritte}</ol></div>
@@ -712,7 +737,7 @@ def laufzettel():
     for s in STATIONEN:
         cells = ('<td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td>' if s["nr"] == 6
                  else f'<td class="box">{s["einheit"]}</td><td class="box">{s["einheit"]}</td>')
-        rows.append(f'<tr><td class="n">{stpill(s)}</td><td class="st"><b>{s["titel"]}</b><span>{s["messung"]}</span></td>{cells}</tr>')
+        rows.append(f'<tr><td class="n">{stpill(s)}</td><td class="st"><b>{s["titel"]}</b><span>{s["eins"][0]} = {s["eins"][1]}</span></td>{cells}</tr>')
     return f"""
   <section class="lz">
     <div class="lz-head"><div><div class="kicker">Sport · Klasse 6 · Fitness-Check</div><h2>Laufzettel</h2></div>
