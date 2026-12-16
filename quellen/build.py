@@ -34,41 +34,54 @@ SCHLUESSEL = [(1, "24 bis 22", 22), (2, "21,5 bis 19,5", 19.5), (3, "19 bis 14,5
 
 # ---------------------------------------------------------------- Strichfiguren
 
-def line(points, color, width=4.6):
+def line(points, color, width=8.2):
     pts = " ".join(f"{x},{y}" for x, y in points)
     return (f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{width}" '
             f'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
 def head(p, color):
+    """Gefuellter Kopf mit weissem Rand: trennt ihn wie bei Piktogrammen vom Rumpf."""
     hx, hy = p["head"]
-    return f'<circle cx="{hx}" cy="{hy}" r="6.5" fill="#fff" stroke="{color}" stroke-width="3.6"/>'
+    return f'<circle cx="{hx}" cy="{hy}" r="7.4" fill="{color}" stroke="#fff" stroke-width="2.6"/>'
+
+
+def schatten(p):
+    """Weicher Bodenschatten unter der Figur, schmaler, wenn sie in der Luft ist."""
+    xs = [v[0] for v in p.values() if isinstance(v, tuple) and not isinstance(v[0], tuple)]
+    ys = [v[1] for v in p.values() if isinstance(v, tuple) and not isinstance(v[0], tuple)]
+    breite = (max(xs) - min(xs)) / 2 + 7
+    if max(ys) < 88:  # Sprung: Schatten kleiner
+        breite *= 0.6
+    return (f'<ellipse cx="{(max(xs) + min(xs)) / 2}" cy="95.4" rx="{breite}" ry="2.6" '
+            f'fill="#1f2a3a" opacity="0.13"/>')
 
 
 def side(p, color=INK):
-    """Strichmaennchen von der Seite. Optional leg2 = (Knie, Fuss, Zehe) des hinteren Beins."""
-    out = []
+    """Piktogramm-Figur von der Seite. Optional leg2 = (Knie, Fuss, Zehe) des hinteren Beins."""
+    out = [schatten(p)]
     if "leg2" in p:
         k2, f2, t2 = p["leg2"]
-        out.append(line([p["hip"], k2, f2, t2], "#b9c2cf", 4.2))
-    out += [line([p["neck"], p["hip"]], color),
-            line([p["hip"], p["knee"], p["foot"], p["toe"]], color),
+        out.append(line([p["hip"], k2, f2, t2], "#aab4c2"))
+    out += [line([p["hip"], p["knee"], p["foot"], p["toe"]], color),
+            line([p["neck"], p["hip"]], color, 10),
             line([p["neck"], p["elbow"], p["hand"]], color), head(p, color)]
     return "".join(out)
 
 
 def front(p, color=INK):
-    """Strichmaennchen von vorn: zwei Beine, zwei Arme."""
-    return "".join([line([p["neck"], p["hip"]], color),
+    """Piktogramm-Figur von vorn: zwei Beine, zwei Arme."""
+    return "".join([schatten(p),
                     line([p["hip"], p["lknee"], p["lfoot"]], color),
                     line([p["hip"], p["rknee"], p["rfoot"]], color),
+                    line([p["neck"], p["hip"]], color, 10),
                     line([p["neck"], p["lelbow"], p["lhand"]], color),
                     line([p["neck"], p["relbow"], p["rhand"]], color), head(p, color)])
 
 
 def svg(body, props=""):
     return (f'<svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-            f'<line x1="2" y1="94.8" x2="128" y2="94.8" stroke="{GROUND}" stroke-width="1.4"/>'
+            f'<line x1="2" y1="96.4" x2="128" y2="96.4" stroke="{GROUND}" stroke-width="1.4"/>'
             f'{props}{body}</svg>')
 
 
@@ -559,12 +572,12 @@ KARTEN_CSS = """
 .sfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);border-top:1px dotted var(--line);padding-top:4px}
 .sfoot b{color:var(--c)}
 @media print{
-  @page{size:A4;margin:0}
+  @page{size:A4 portrait;margin:10mm}
   .page-head,.nav,footer.foot{display:none!important}
   main .wrap{width:100%}
-  .cardpage{width:210mm;height:297mm;margin:0;border:none;border-radius:0;padding:8mm 10mm;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;break-after:page;overflow:hidden}
-  .cardpage:last-of-type{page-break-after:auto;break-after:auto}
-  .scard{height:136mm}
+  .cardpage{width:auto;height:262mm;margin:0;border:none;border-radius:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;overflow:hidden}
+  .cardpage + .cardpage{page-break-before:always;break-before:page}
+  .scard{height:127mm;overflow:hidden}
   .sbody{grid-template-columns:1.1fr 1fr!important;flex:1 1 auto}
   .how ol{font-size:14.5px}
 }
@@ -631,12 +644,12 @@ table.lzt td.box{width:34mm;border-left:1px dashed var(--line);text-align:right;
 table.lzt td.lehrer{background:#f4f1ee;text-align:center;vertical-align:middle}
 .lzfoot{font-size:11.5px;color:var(--ink-soft)}
 @media print{
-  @page{size:A4;margin:0}
+  @page{size:A4 portrait;margin:10mm}
   .page-head,.nav,footer.foot{display:none!important}
   main .wrap{width:100%}
-  .sheet{width:210mm;height:297mm;margin:0;border:none;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;break-after:page;overflow:hidden}
-  .sheet:last-of-type{page-break-after:auto;break-after:auto}
-  .lz{height:136mm}
+  .sheet{width:auto;height:262mm;margin:0;padding:0;border:none;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;overflow:hidden}
+  .sheet + .sheet{page-break-before:always;break-before:page}
+  .lz{height:126mm;overflow:hidden}
 }
 """
 

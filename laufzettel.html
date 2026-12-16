@@ -35,12 +35,12 @@ table.lzt td.box{width:34mm;border-left:1px dashed var(--line);text-align:right;
 table.lzt td.lehrer{background:#f4f1ee;text-align:center;vertical-align:middle}
 .lzfoot{font-size:11.5px;color:var(--ink-soft)}
 @media print{
-  @page{size:A4;margin:0}
+  @page{size:A4 portrait;margin:10mm}
   .page-head,.nav,footer.foot{display:none!important}
   main .wrap{width:100%}
-  .sheet{width:210mm;height:297mm;margin:0;border:none;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;break-after:page;overflow:hidden}
-  .sheet:last-of-type{page-break-after:auto;break-after:auto}
-  .lz{height:136mm}
+  .sheet{width:auto;height:262mm;margin:0;padding:0;border:none;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;overflow:hidden}
+  .sheet + .sheet{page-break-before:always;break-before:page}
+  .lz{height:126mm;overflow:hidden}
 }
 </style>
 </head>
