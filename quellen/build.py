@@ -660,6 +660,10 @@ table.lzt td.lehrer{background:#f4f1ee;text-align:center;vertical-align:middle}
   .sheet + .sheet{page-break-before:always;break-before:page}
   .lz{height:auto;break-inside:avoid}
   table.lzt td{height:8mm;padding:1px 6px}
+  table.lzt td.st b{font-size:13px;line-height:1.15}
+  table.lzt td.st span{line-height:1.1}
+  .lz-head h2{font-size:19px}
+  .lzfoot{font-size:10.5px}
   .names div{padding-top:8px}
   .sheet{gap:4mm!important}
   .lz{gap:2.2mm}
